@@ -385,6 +385,12 @@ new reference.
 A rejected source removes redundancy without any effect that subscribers can
 see. A relay SHOULD report each rejected source to its operator.
 
+Open issue: Prior Group ID Gap in {{MOQT}} states that Groups never exist.
+Under per-source evaluation, one source can declare a gap that covers a Group
+that another source delivered. A downstream subscriber then detects a Malformed
+Track. See
+https://github.com/gwendalsimon/draft-simon-moq-redundant-publishers/issues/19.
+
 ## Cache Fill and FETCH {#filling-and-fetch}
 
 The binding also governs cache fill. A relay that needs Objects of a bound
