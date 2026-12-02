@@ -39,7 +39,9 @@ informative:
     title: "Information technology — Dynamic adaptive streaming over HTTP (DASH) — Part 9: Redundant encoding and packaging for segmented live media (REaP)"
     author:
       org: ISO/IEC
-    date: 2024
+    seriesinfo:
+      ISO/IEC: 23009-9:2025
+    date: 2025
   NETFLIX-MHV26:
     title: "Intelligent Live Origin and Resilient Streaming"
     author:
