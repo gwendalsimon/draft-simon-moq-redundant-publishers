@@ -330,9 +330,10 @@ Table of Contents
       deduplication (the Multiple Publishers section of [MOQT]),
       replaced by Section 8.2;
 
-   *  treating a duplicate Object with a different Payload as a
-      Malformed Track (the Caching Relays and Malformed Tracks sections
-      of [MOQT]), replaced by Section 8.3;
+   *  evaluating the Malformed Track conditions across the Objects of
+      all publishers, including a duplicate Object with a different
+      Payload (the Caching Relays and Malformed Tracks sections of
+      [MOQT]), replaced by per-source evaluation in Section 8.3;
 
    *  terminating downstream subscriptions on a Malformed Track (the
       Malformed Tracks section of [MOQT]), replaced by Section 8.7;
