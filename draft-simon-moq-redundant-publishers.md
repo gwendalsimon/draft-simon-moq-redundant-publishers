@@ -32,7 +32,7 @@ author:
     email: steven.riedl@pluto.tv
 
 normative:
-  MOQT: I-D.draft-ietf-moq-transport
+  MOQT: I-D.draft-ietf-moq-transport-23
 
 informative:
   REAP:
@@ -262,7 +262,7 @@ applies the rules of {{MOQT}} for a subscriber that does not support a Mandatory
 Track Property. A subscriber that receives the Track without support refuses it
 under the same rules.
 
-This extension applies to the version of MOQT that {{MOQT}} defines.
+This extension applies to draft-ietf-moq-transport-23 {{MOQT}}.
 
 # Relay Behavior {#relay-behavior}
 
