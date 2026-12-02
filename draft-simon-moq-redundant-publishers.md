@@ -32,14 +32,16 @@ author:
     email: steven.riedl@pluto.tv
 
 normative:
-  MOQT: I-D.draft-ietf-moq-transport
+  MOQT: I-D.draft-ietf-moq-transport-23
 
 informative:
   REAP:
     title: "Information technology — Dynamic adaptive streaming over HTTP (DASH) — Part 9: Redundant encoding and packaging for segmented live media (REaP)"
     author:
       org: ISO/IEC
-    date: 2024
+    seriesinfo:
+      ISO/IEC: 23009-9:2025
+    date: 2025
   NETFLIX-MHV26:
     title: "Intelligent Live Origin and Resilient Streaming"
     author:
@@ -262,22 +264,35 @@ applies the rules of {{MOQT}} for a subscriber that does not support a Mandatory
 Track Property. A subscriber that receives the Track without support refuses it
 under the same rules.
 
-This extension applies to the version of MOQT that {{MOQT}} defines.
+This extension applies to draft-ietf-moq-transport-23 {{MOQT}}.
 
 # Relay Behavior {#relay-behavior}
 
 This section defines how a relay handles a Track that carries the
 REDUNDANT_PUBLISHERS Track Property ({{redundant-publishers}}). The rules apply
-to every relay that has negotiated the Setup Option ({{setup-option}}). Under
+to every relay that advertises the Setup Option ({{setup-option}}). Under
 the rules for Mandatory Track Properties in {{MOQT}}, no other relay processes
 or forwards such a Track.
 
-For such a Track, this section replaces two behaviors that {{MOQT}} defines
-for a Track with multiple publishers. The first is forwarding Objects from
-every publisher with best-effort deduplication (the Multiple Publishers section
-of {{MOQT}}). The second is treating a duplicate Object with a different
-Payload as a Malformed Track (the Caching Relays and Malformed Tracks sections
-of {{MOQT}}). The rest of {{MOQT}} applies unchanged.
+For such a Track, this section replaces five behaviors of {{MOQT}}:
+
+* forwarding Objects from every publisher with best-effort deduplication (the
+  Multiple Publishers section of {{MOQT}}), replaced by {{source-selection}};
+* evaluating the Malformed Track conditions across the Objects of all
+  publishers, including a duplicate Object with a different Payload (the
+  Caching Relays and Malformed Tracks sections of {{MOQT}}), replaced by
+  per-source evaluation in {{forwarding-and-caching}};
+* terminating downstream subscriptions on a Malformed Track (the Malformed
+  Tracks section of {{MOQT}}), replaced by {{failed-sources}};
+* signaling Objects as Gone only when the relay received that signal from
+  upstream (the Relay Fetch Handling section of {{MOQT}}), replaced by
+  {{truncated-groups}};
+* responding with PUBLISH_OK to an authorized PUBLISH for a Track with
+  Established downstream subscriptions (the Publisher Interactions section of
+  {{MOQT}}), replaced by {{forwarding-and-caching}} for a source whose Track
+  Properties differ.
+
+The rest of {{MOQT}} applies unchanged.
 
 ## Sources and Bindings {#sources-and-bindings}
 
@@ -358,6 +373,10 @@ PUBLISH_ERROR and the error code TRACK_PROPERTY_MISMATCH. It cancels a
 subscription or a fetch. A relay MUST NOT set INCLUDE_PROPERTIES to 0 in a
 request to a source of the Track.
 
+TRACK_PROPERTY_MISMATCH:
+: The Track Properties in the PUBLISH differ from the Track Properties of the
+  sources that the relay already uses for the Track.
+
 The first source that the relay accepts sets the reference Track Properties.
 The relay keeps that reference while it holds any Object or Object state of
 the Track. Once the relay holds none, the next source that it accepts sets a
@@ -365,6 +384,12 @@ new reference.
 
 A rejected source removes redundancy without any effect that subscribers can
 see. A relay SHOULD report each rejected source to its operator.
+
+Open issue: Prior Group ID Gap in {{MOQT}} states that Groups never exist.
+Under per-source evaluation, one source can declare a gap that covers a Group
+that another source delivered. A downstream subscriber then detects a Malformed
+Track. See
+https://github.com/gwendalsimon/draft-simon-moq-redundant-publishers/issues/19.
 
 ## Cache Fill and FETCH {#filling-and-fetch}
 
