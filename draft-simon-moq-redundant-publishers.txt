@@ -5,8 +5,8 @@
 Media Over QUIC                                                 G. Simon
 Internet-Draft                                                   Quortex
 Intended status: Standards Track                                S. Riedl
-Expires: 23 May 2027                                           Paramount
-                                                        19 November 2026
+Expires: 5 June 2027                                           Paramount
+                                                         2 December 2026
 
 
                 Redundant Publishers for Media over QUIC
@@ -62,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -720,7 +720,9 @@ Table of Contents
 
 Acknowledgments
 
-   TODO
+   The authors thank Alan Frindell, Michal Hošna, Will Law, and Zac
+   Shenker for the discussion in the MOQT issue tracker that led to this
+   document.
 
 Authors' Addresses
 
