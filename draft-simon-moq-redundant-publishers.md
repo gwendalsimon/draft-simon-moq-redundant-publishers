@@ -274,7 +274,7 @@ to every relay that advertises the Setup Option ({{setup-option}}). Under
 the rules for Mandatory Track Properties in {{MOQT}}, no other relay processes
 or forwards such a Track.
 
-For such a Track, this section replaces four behaviors of {{MOQT}}:
+For such a Track, this section replaces five behaviors of {{MOQT}}:
 
 * forwarding Objects from every publisher with best-effort deduplication (the
   Multiple Publishers section of {{MOQT}}), replaced by {{source-selection}};
@@ -285,7 +285,11 @@ For such a Track, this section replaces four behaviors of {{MOQT}}:
   Tracks section of {{MOQT}}), replaced by {{failed-sources}};
 * signaling Objects as Gone only when the relay received that signal from
   upstream (the Relay Fetch Handling section of {{MOQT}}), replaced by
-  {{truncated-groups}}.
+  {{truncated-groups}};
+* responding with PUBLISH_OK to an authorized PUBLISH for a Track with
+  Established downstream subscriptions (the Publisher Interactions section of
+  {{MOQT}}), replaced by {{forwarding-and-caching}} for a source whose Track
+  Properties differ.
 
 The rest of {{MOQT}} applies unchanged.
 
