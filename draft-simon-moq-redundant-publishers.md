@@ -366,6 +366,10 @@ PUBLISH_ERROR and the error code TRACK_PROPERTY_MISMATCH. It cancels a
 subscription or a fetch. A relay MUST NOT set INCLUDE_PROPERTIES to 0 in a
 request to a source of the Track.
 
+TRACK_PROPERTY_MISMATCH:
+: The Track Properties in the PUBLISH differ from the Track Properties of the
+  sources that the relay already uses for the Track.
+
 The first source that the relay accepts sets the reference Track Properties.
 The relay keeps that reference while it holds any Object or Object state of
 the Track. Once the relay holds none, the next source that it accepts sets a
