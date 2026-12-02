@@ -272,12 +272,20 @@ to every relay that has negotiated the Setup Option ({{setup-option}}). Under
 the rules for Mandatory Track Properties in {{MOQT}}, no other relay processes
 or forwards such a Track.
 
-For such a Track, this section replaces two behaviors that {{MOQT}} defines
-for a Track with multiple publishers. The first is forwarding Objects from
-every publisher with best-effort deduplication (the Multiple Publishers section
-of {{MOQT}}). The second is treating a duplicate Object with a different
-Payload as a Malformed Track (the Caching Relays and Malformed Tracks sections
-of {{MOQT}}). The rest of {{MOQT}} applies unchanged.
+For such a Track, this section replaces four behaviors of {{MOQT}}:
+
+* forwarding Objects from every publisher with best-effort deduplication (the
+  Multiple Publishers section of {{MOQT}}), replaced by {{source-selection}};
+* treating a duplicate Object with a different Payload as a Malformed Track
+  (the Caching Relays and Malformed Tracks sections of {{MOQT}}), replaced by
+  {{forwarding-and-caching}};
+* terminating downstream subscriptions on a Malformed Track (the Malformed
+  Tracks section of {{MOQT}}), replaced by {{failed-sources}};
+* signaling Objects as Gone only when the relay received that signal from
+  upstream (the Relay Fetch Handling section of {{MOQT}}), replaced by
+  {{truncated-groups}}.
+
+The rest of {{MOQT}} applies unchanged.
 
 ## Sources and Bindings {#sources-and-bindings}
 
