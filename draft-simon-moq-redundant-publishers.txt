@@ -314,23 +314,40 @@ Table of Contents
    not support a Mandatory Track Property.  A subscriber that receives
    the Track without support refuses it under the same rules.
 
-   This extension applies to the version of MOQT that [MOQT] defines.
+   This extension applies to draft-ietf-moq-transport-23 [MOQT].
 
 8.  Relay Behavior
 
    This section defines how a relay handles a Track that carries the
    REDUNDANT_PUBLISHERS Track Property (Section 4).  The rules apply to
-   every relay that has negotiated the Setup Option (Section 7).  Under
-   the rules for Mandatory Track Properties in [MOQT], no other relay
+   every relay that advertises the Setup Option (Section 7).  Under the
+   rules for Mandatory Track Properties in [MOQT], no other relay
    processes or forwards such a Track.
 
-   For such a Track, this section replaces two behaviors that [MOQT]
-   defines for a Track with multiple publishers.  The first is
-   forwarding Objects from every publisher with best-effort
-   deduplication (the Multiple Publishers section of [MOQT]).  The
-   second is treating a duplicate Object with a different Payload as a
-   Malformed Track (the Caching Relays and Malformed Tracks sections of
-   [MOQT]).  The rest of [MOQT] applies unchanged.
+   For such a Track, this section replaces five behaviors of [MOQT]:
+
+   *  forwarding Objects from every publisher with best-effort
+      deduplication (the Multiple Publishers section of [MOQT]),
+      replaced by Section 8.2;
+
+   *  evaluating the Malformed Track conditions across the Objects of
+      all publishers, including a duplicate Object with a different
+      Payload (the Caching Relays and Malformed Tracks sections of
+      [MOQT]), replaced by per-source evaluation in Section 8.3;
+
+   *  terminating downstream subscriptions on a Malformed Track (the
+      Malformed Tracks section of [MOQT]), replaced by Section 8.7;
+
+   *  signaling Objects as Gone only when the relay received that signal
+      from upstream (the Relay Fetch Handling section of [MOQT]),
+      replaced by Section 8.5;
+
+   *  responding with PUBLISH_OK to an authorized PUBLISH for a Track
+      with Established downstream subscriptions (the Publisher
+      Interactions section of [MOQT]), replaced by Section 8.3 for a
+      source whose Track Properties differ.
+
+   The rest of [MOQT] applies unchanged.
 
 8.1.  Sources and Bindings
 
@@ -421,6 +438,10 @@ Table of Contents
    subscription or a fetch.  A relay MUST NOT set INCLUDE_PROPERTIES to
    0 in a request to a source of the Track.
 
+   TRACK_PROPERTY_MISMATCH:  The Track Properties in the PUBLISH differ
+      from the Track Properties of the sources that the relay already
+      uses for the Track.
+
    The first source that the relay accepts sets the reference Track
    Properties.  The relay keeps that reference while it holds any Object
    or Object state of the Track.  Once the relay holds none, the next
@@ -429,6 +450,13 @@ Table of Contents
    A rejected source removes redundancy without any effect that
    subscribers can see.  A relay SHOULD report each rejected source to
    its operator.
+
+   Open issue: Prior Group ID Gap in [MOQT] states that Groups never
+   exist.  Under per-source evaluation, one source can declare a gap
+   that covers a Group that another source delivered.  A downstream
+   subscriber then detects a Malformed Track.  See
+   https://github.com/gwendalsimon/draft-simon-moq-redundant-publishers/
+   issues/19.
 
 8.4.  Cache Fill and FETCH
 
@@ -716,7 +744,8 @@ Table of Contents
 
    [REAP]     ISO/IEC, "Information technology — Dynamic adaptive
               streaming over HTTP (DASH) — Part 9: Redundant encoding
-              and packaging for segmented live media (REaP)", 2024.
+              and packaging for segmented live media (REaP)", ISO/
+              IEC 23009-9:2025, 2025.
 
 Acknowledgments
 

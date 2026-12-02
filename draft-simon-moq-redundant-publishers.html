@@ -1477,7 +1477,7 @@ REDUNDANT_PUBLISHERS. On a session without the negotiated extension, a publisher
 applies the rules of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> for a subscriber that does not support a Mandatory
 Track Property. A subscriber that receives the Track without support refuses it
 under the same rules.<a href="#section-7-3" class="pilcrow">¶</a></p>
-<p id="section-7-4">This extension applies to the version of MOQT that <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> defines.<a href="#section-7-4" class="pilcrow">¶</a></p>
+<p id="section-7-4">This extension applies to draft-ietf-moq-transport-23 <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>.<a href="#section-7-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="relay-behavior">
@@ -1487,15 +1487,38 @@ under the same rules.<a href="#section-7-3" class="pilcrow">¶</a></p>
       </h2>
 <p id="section-8-1">This section defines how a relay handles a Track that carries the
 REDUNDANT_PUBLISHERS Track Property (<a href="#redundant-publishers" class="auto internal xref">Section 4</a>). The rules apply
-to every relay that has negotiated the Setup Option (<a href="#setup-option" class="auto internal xref">Section 7</a>). Under
+to every relay that advertises the Setup Option (<a href="#setup-option" class="auto internal xref">Section 7</a>). Under
 the rules for Mandatory Track Properties in <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>, no other relay processes
 or forwards such a Track.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">For such a Track, this section replaces two behaviors that <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> defines
-for a Track with multiple publishers. The first is forwarding Objects from
-every publisher with best-effort deduplication (the Multiple Publishers section
-of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>). The second is treating a duplicate Object with a different
-Payload as a Malformed Track (the Caching Relays and Malformed Tracks sections
-of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>). The rest of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> applies unchanged.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-2">For such a Track, this section replaces five behaviors of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>:<a href="#section-8-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-8-3.1">
+          <p id="section-8-3.1.1">forwarding Objects from every publisher with best-effort deduplication (the
+Multiple Publishers section of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by <a href="#source-selection" class="auto internal xref">Section 8.2</a>;<a href="#section-8-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-3.2">
+          <p id="section-8-3.2.1">evaluating the Malformed Track conditions across the Objects of all
+publishers, including a duplicate Object with a different Payload (the
+Caching Relays and Malformed Tracks sections of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by
+per-source evaluation in <a href="#forwarding-and-caching" class="auto internal xref">Section 8.3</a>;<a href="#section-8-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-3.3">
+          <p id="section-8-3.3.1">terminating downstream subscriptions on a Malformed Track (the Malformed
+Tracks section of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by <a href="#failed-sources" class="auto internal xref">Section 8.7</a>;<a href="#section-8-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-3.4">
+          <p id="section-8-3.4.1">signaling Objects as Gone only when the relay received that signal from
+upstream (the Relay Fetch Handling section of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by
+<a href="#truncated-groups" class="auto internal xref">Section 8.5</a>;<a href="#section-8-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-3.5">
+          <p id="section-8-3.5.1">responding with PUBLISH_OK to an authorized PUBLISH for a Track with
+Established downstream subscriptions (the Publisher Interactions section of
+<span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by <a href="#forwarding-and-caching" class="auto internal xref">Section 8.3</a> for a source whose Track
+Properties differ.<a href="#section-8-3.5.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-8-4">The rest of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> applies unchanged.<a href="#section-8-4" class="pilcrow">¶</a></p>
 <div id="sources-and-bindings">
 <section id="section-8.1">
         <h3 id="name-sources-and-bindings">
@@ -1581,12 +1604,25 @@ reject a source whose Track Properties differ. The relay rejects a PUBLISH with
 PUBLISH_ERROR and the error code TRACK_PROPERTY_MISMATCH. It cancels a
 subscription or a fetch. A relay <span class="bcp14">MUST NOT</span> set INCLUDE_PROPERTIES to 0 in a
 request to a source of the Track.<a href="#section-8.3-6" class="pilcrow">¶</a></p>
-<p id="section-8.3-7">The first source that the relay accepts sets the reference Track Properties.
+<span class="break"></span><dl class="dlParallel" id="section-8.3-7">
+          <dt id="section-8.3-7.1">TRACK_PROPERTY_MISMATCH:</dt>
+          <dd style="margin-left: 1.5em" id="section-8.3-7.2">
+            <p id="section-8.3-7.2.1">The Track Properties in the PUBLISH differ from the Track Properties of the
+sources that the relay already uses for the Track.<a href="#section-8.3-7.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+</dl>
+<p id="section-8.3-8">The first source that the relay accepts sets the reference Track Properties.
 The relay keeps that reference while it holds any Object or Object state of
 the Track. Once the relay holds none, the next source that it accepts sets a
-new reference.<a href="#section-8.3-7" class="pilcrow">¶</a></p>
-<p id="section-8.3-8">A rejected source removes redundancy without any effect that subscribers can
-see. A relay <span class="bcp14">SHOULD</span> report each rejected source to its operator.<a href="#section-8.3-8" class="pilcrow">¶</a></p>
+new reference.<a href="#section-8.3-8" class="pilcrow">¶</a></p>
+<p id="section-8.3-9">A rejected source removes redundancy without any effect that subscribers can
+see. A relay <span class="bcp14">SHOULD</span> report each rejected source to its operator.<a href="#section-8.3-9" class="pilcrow">¶</a></p>
+<p id="section-8.3-10">Open issue: Prior Group ID Gap in <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> states that Groups never exist.
+Under per-source evaluation, one source can declare a gap that covers a Group
+that another source delivered. A downstream subscriber then detects a Malformed
+Track. See
+https://github.com/gwendalsimon/draft-simon-moq-redundant-publishers/issues/19.<a href="#section-8.3-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="filling-and-fetch">
@@ -1927,7 +1963,7 @@ covers at most the rest of one Group. Every Gone state of the Track expires as
 <dd class="break"></dd>
 <dt id="REAP">[REAP]</dt>
       <dd>
-<span class="refAuthor">ISO/IEC</span>, <span class="refTitle">"Information technology — Dynamic adaptive streaming over HTTP (DASH) — Part 9: Redundant encoding and packaging for segmented live media (REaP)"</span>, <time datetime="2024" class="refDate">2024</time>. </dd>
+<span class="refAuthor">ISO/IEC</span>, <span class="refTitle">"Information technology — Dynamic adaptive streaming over HTTP (DASH) — Part 9: Redundant encoding and packaging for segmented live media (REaP)"</span>, <span class="seriesInfo">ISO/IEC 23009-9:2025</span>, <time datetime="2025" class="refDate">2025</time>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
