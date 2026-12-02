@@ -278,9 +278,10 @@ For such a Track, this section replaces five behaviors of {{MOQT}}:
 
 * forwarding Objects from every publisher with best-effort deduplication (the
   Multiple Publishers section of {{MOQT}}), replaced by {{source-selection}};
-* treating a duplicate Object with a different Payload as a Malformed Track
-  (the Caching Relays and Malformed Tracks sections of {{MOQT}}), replaced by
-  {{forwarding-and-caching}};
+* evaluating the Malformed Track conditions across the Objects of all
+  publishers, including a duplicate Object with a different Payload (the
+  Caching Relays and Malformed Tracks sections of {{MOQT}}), replaced by
+  per-source evaluation in {{forwarding-and-caching}};
 * terminating downstream subscriptions on a Malformed Track (the Malformed
   Tracks section of {{MOQT}}), replaced by {{failed-sources}};
 * signaling Objects as Gone only when the relay received that signal from
