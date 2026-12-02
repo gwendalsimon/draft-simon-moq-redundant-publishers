@@ -270,7 +270,7 @@ This extension applies to draft-ietf-moq-transport-23 {{MOQT}}.
 
 This section defines how a relay handles a Track that carries the
 REDUNDANT_PUBLISHERS Track Property ({{redundant-publishers}}). The rules apply
-to every relay that has negotiated the Setup Option ({{setup-option}}). Under
+to every relay that advertises the Setup Option ({{setup-option}}). Under
 the rules for Mandatory Track Properties in {{MOQT}}, no other relay processes
 or forwards such a Track.
 
