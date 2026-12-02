@@ -1618,6 +1618,11 @@ the Track. Once the relay holds none, the next source that it accepts sets a
 new reference.<a href="#section-8.3-8" class="pilcrow">¶</a></p>
 <p id="section-8.3-9">A rejected source removes redundancy without any effect that subscribers can
 see. A relay <span class="bcp14">SHOULD</span> report each rejected source to its operator.<a href="#section-8.3-9" class="pilcrow">¶</a></p>
+<p id="section-8.3-10">Open issue: Prior Group ID Gap in <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> states that Groups never exist.
+Under per-source evaluation, one source can declare a gap that covers a Group
+that another source delivered. A downstream subscriber then detects a Malformed
+Track. See
+https://github.com/gwendalsimon/draft-simon-moq-redundant-publishers/issues/19.<a href="#section-8.3-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="filling-and-fetch">
