@@ -595,4 +595,5 @@ This document registers one entry in the "REQUEST_ERROR Codes" registry:
 # Acknowledgments
 {:numbered="false"}
 
-TODO
+The authors thank Alan Frindell, Michal Hošna, Will Law, and Zac Shenker for the
+discussion in the MOQT issue tracker that led to this document.
