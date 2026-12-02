@@ -1490,7 +1490,7 @@ REDUNDANT_PUBLISHERS Track Property (<a href="#redundant-publishers" class="auto
 to every relay that advertises the Setup Option (<a href="#setup-option" class="auto internal xref">Section 7</a>). Under
 the rules for Mandatory Track Properties in <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>, no other relay processes
 or forwards such a Track.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">For such a Track, this section replaces four behaviors of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>:<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-2">For such a Track, this section replaces five behaviors of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>:<a href="#section-8-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-8-3.1">
           <p id="section-8-3.1.1">forwarding Objects from every publisher with best-effort deduplication (the
@@ -1508,7 +1508,13 @@ Tracks section of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), re
         <li class="normal" id="section-8-3.4">
           <p id="section-8-3.4.1">signaling Objects as Gone only when the relay received that signal from
 upstream (the Relay Fetch Handling section of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by
-<a href="#truncated-groups" class="auto internal xref">Section 8.5</a>.<a href="#section-8-3.4.1" class="pilcrow">¶</a></p>
+<a href="#truncated-groups" class="auto internal xref">Section 8.5</a>;<a href="#section-8-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-3.5">
+          <p id="section-8-3.5.1">responding with PUBLISH_OK to an authorized PUBLISH for a Track with
+Established downstream subscriptions (the Publisher Interactions section of
+<span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span>), replaced by <a href="#forwarding-and-caching" class="auto internal xref">Section 8.3</a> for a source whose Track
+Properties differ.<a href="#section-8-3.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-8-4">The rest of <span>[<a href="#MOQT" class="cite xref">MOQT</a>]</span> applies unchanged.<a href="#section-8-4" class="pilcrow">¶</a></p>
